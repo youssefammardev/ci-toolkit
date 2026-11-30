@@ -10,6 +10,6 @@ permissions:
 
 jobs:
   python-lint:
-    uses: ./.github/wokflows/python-lint.yml
+    uses: ./.github/workflows/python-lint.yml
     with:
       src-dir: tests/fixtures/python-sample
