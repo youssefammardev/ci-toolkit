@@ -1,0 +1,15 @@
+name: Self-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-lint:
+    uses: ./.github/wokflows/python-lint.yml
+    with:
+      src-dir: tests/fixtures/python-sample
