@@ -13,3 +13,8 @@ jobs:
     uses: ./.github/workflows/python-lint.yml
     with:
       src-dir: tests/fixtures/python-sample
+
+  python-test:
+    uses: ./.github/workflows/python-test.yml
+    with:
+      working-directory: tests/fixtures/python-sample
