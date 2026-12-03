@@ -7,6 +7,10 @@ on:
         description: "Python version to use"
         type: string
         default: "3.12"
+      ruff-version:
+        description: "Ruff version to install"
+        type: string
+        default: "0.17.6"
       src-dir:
         description: "Directory to lint"
         type: string
@@ -28,7 +32,11 @@ jobs:
           python-version: ${{ inputs.python-version }}
 
       - name: Install ruff
-        run: pip install ruff
+        env:
+          RUFF_VERSION: ${{ inputs.ruff-version }}
+        run: pip install "ruff==$RUFF_VERSION"
 
       - name: Run ruff
-        run: ruff check ${{ inputs.src-dir }}
+        env:
+          SRC_DIR: ${{ inputs.src-dir }}
+        run: ruff check "$SRC_DIR"
