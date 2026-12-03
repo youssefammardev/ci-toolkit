@@ -9,6 +9,7 @@ Reusable GitHub Actions workflows for Python and Docker projects. Instead of cop
 | Workflow | What it does |
 |---|---|
 | [`python-lint.yml`](.github/workflows/python-lint.yml) | Lints Python code with [ruff](https://docs.astral.sh/ruff/) |
+| [`python-test.yml`](.github/workflows/python-test.yml) | Runs tests with [pytest](https://docs.pytest.org/) and uploads a JUnit XML report |
 
 More workflows are on the way, see the [roadmap](#roadmap).
 
@@ -48,6 +49,15 @@ All inputs are optional. Without `with:`, the defaults below are used.
 | `python-version` | string | `"3.12"` | Python version used to run ruff |
 | `src-dir` | string | `"."` | Directory to lint, relative to the repository root |
 
+### python-test
+
+| Input | Type | Default | Description |
+|---|---|---|---|
+| `python-version` | string | `"3.12"` | Python version used to run pytest |
+| `working-directory` | string | `"."` | Directory to run pytest in, relative to the repository root. A `requirements.txt` in this directory is installed automatically. |
+
+The JUnit report is uploaded as the artifact `pytest-report`, also when tests fail.
+
 ## Security
 
 - Workflows request only `contents: read` for the `GITHUB_TOKEN`. A lint job never needs write access.
@@ -68,6 +78,7 @@ actionlint
 ```
 .github/workflows/
 ├── python-lint.yml      # reusable workflow (on: workflow_call)
+├── python-test.yml      # reusable workflow (on: workflow_call)
 └── self-test.yml        # runs the reusable workflows on every push and PR
 tests/fixtures/
 └── python-sample/       # minimal Python project used by the self-test
@@ -76,7 +87,7 @@ tests/fixtures/
 ## Roadmap
 
 - [x] `python-lint`: ruff
-- [ ] `python-test`: pytest with JUnit report
+- [x] `python-test`: pytest with JUnit report
 - [ ] `docker-build`: build images with layer caching
 - [ ] `security-scan`: dependency and container scanning
 - [ ] Hardening: pin actions to commit SHAs, run actionlint and zizmor in CI
