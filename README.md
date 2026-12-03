@@ -47,6 +47,7 @@ All inputs are optional. Without `with:`, the defaults below are used.
 | Input | Type | Default | Description |
 |---|---|---|---|
 | `python-version` | string | `"3.12"` | Python version used to run ruff |
+| `ruff-version` | string | `"0.17.6"` | ruff version to install. Pinned so a new ruff release cannot break CI unexpectedly. |
 | `src-dir` | string | `"."` | Directory to lint, relative to the repository root |
 
 ### python-test
