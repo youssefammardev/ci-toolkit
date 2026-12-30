@@ -30,3 +30,9 @@ jobs:
 
       - name: Run actionlint
         run: ./actionlint -color
+
+  docker-build:
+    uses: ./.github/workflows/docker-build.yml
+    with:
+      context: tests/fixtures/docker-sample
+      image-name: docker-sample
