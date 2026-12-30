@@ -10,6 +10,7 @@ Reusable GitHub Actions workflows for Python and Docker projects. Instead of cop
 |---|---|
 | [`python-lint.yml`](.github/workflows/python-lint.yml) | Lints Python code with [ruff](https://docs.astral.sh/ruff/) |
 | [`python-test.yml`](.github/workflows/python-test.yml) | Runs tests with [pytest](https://docs.pytest.org/) and uploads a JUnit XML report |
+| [`docker-build.yml`](.github/workflows/docker-build.yml) | Builds a Docker image with [Buildx](https://docs.docker.com/build/) and layer caching (build only, no push) |
 
 More workflows are on the way, see the [roadmap](#roadmap).
 
@@ -59,9 +60,18 @@ All inputs are optional. Without `with:`, the defaults below are used.
 
 The JUnit report is uploaded as the artifact `pytest-report`, also when tests fail.
 
+### docker-build
+
+| Input | Type | Default | Description |
+|---|---|---|---|
+| `context` | string | `"."` | Build context directory, relative to the repository root. Must contain the `Dockerfile`. |
+| `image-name` | string | `"app"` | Name used to tag the image (`<image-name>:ci`) |
+
+Layers are cached in the GitHub Actions cache (`type=gha`), so unchanged layers are not rebuilt on the next run. The image is only built, not pushed to a registry.
+
 ## Security
 
-- Workflows request only `contents: read` for the `GITHUB_TOKEN`. A lint job never needs write access.
+- Workflows request only `contents: read` for the `GITHUB_TOKEN`. None of the jobs needs write access.
 - Inputs are passed to shell commands through environment variables, never interpolated directly, to prevent script injection.
 - Workflow files are checked with [actionlint](https://github.com/rhysd/actionlint) on every push and PR.
 - More hardening (SHA-pinned actions, zizmor) is planned, see the roadmap.
@@ -80,10 +90,12 @@ actionlint
 
 ```
 .github/workflows/
+├── docker-build.yml     # reusable workflow (on: workflow_call)
 ├── python-lint.yml      # reusable workflow (on: workflow_call)
 ├── python-test.yml      # reusable workflow (on: workflow_call)
 └── self-test.yml        # runs the reusable workflows on every push and PR
 tests/fixtures/
+├── docker-sample/       # minimal Dockerfile used by the self-test
 └── python-sample/       # minimal Python project used by the self-test
 ```
 
@@ -91,7 +103,7 @@ tests/fixtures/
 
 - [x] `python-lint`: ruff
 - [x] `python-test`: pytest with JUnit report
-- [ ] `docker-build`: build images with layer caching
+- [x] `docker-build`: build images with layer caching
 - [ ] `security-scan`: dependency and container scanning
 - [ ] Hardening: pin actions to commit SHAs, run actionlint and zizmor in CI
 - [ ] First release `v1.0.0` with a moving `v1` tag
