@@ -62,13 +62,15 @@ The JUnit report is uploaded as the artifact `pytest-report`, also when tests fa
 ## Security
 
 - Workflows request only `contents: read` for the `GITHUB_TOKEN`. A lint job never needs write access.
-- More hardening (SHA-pinned actions, workflow linting in CI) is planned, see the roadmap.
+- Inputs are passed to shell commands through environment variables, never interpolated directly, to prevent script injection.
+- Workflow files are checked with [actionlint](https://github.com/rhysd/actionlint) on every push and PR.
+- More hardening (SHA-pinned actions, zizmor) is planned, see the roadmap.
 
 ## How it is tested
 
 Every push to `main` and every pull request runs [`self-test.yml`](.github/workflows/self-test.yml). It calls the workflows in this repository against small sample projects in [`tests/fixtures/`](tests/fixtures/), so a broken workflow fails here before any other project uses it.
 
-To lint the workflow files locally:
+The same run also lints all workflow files with [actionlint](https://github.com/rhysd/actionlint) (version `1.7.12`). To run the same check locally:
 
 ```bash
 actionlint
